@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "47e02e40f31254ce73527e83afa15d3ff7ea7870d457162697c51491b5f96175",
-      "source": {
-        "revision": "ecee120bd75a46a6379fb2e35ebe89d890ef3d41",
-        "path": "README.md",
-        "sha256": "cdc3af593709c3f8c585520e7c7083b39cec298da064bd07b991cebef6f4d478",
-        "authors": [
-          "Scott R. Shannon"
-        ],
-        "locator": "OEIS A396603, revision 16, lines 2 to 6, 10 to 29 and 32, the terms from index zero through sixty, diagram and first three examples",
-        "prior_credit": "Scott R. Shannon published the terms and diagram in OEIS A396603 and supplied an extended table through index one thousand."
-      },
       "reading": {
         "en": {
           "statement": "Start at the origin of the integer lattice and take unit steps right, up, left and down in repeated cycles. The successive runs have lengths $1,1,2,2,3,3,\\ldots$. Call two cells a knight’s move apart if their absolute coordinate differences are $(1,2)$ or $(2,1)$.\n\nWrite $a(0)=0$ as a single zero at the origin. At each later step choose the least unused positive integer whose ordinary binary expansion can be appended along the spiral, one bit per cell, most significant bit first. To test a candidate, also put a temporary $1$ in the cell immediately after its last bit. Among all the ones in the earlier terms, the candidate and this extra cell, no two may be a knight’s move apart. The temporary cell is the first cell of the next term.\n\nFor indices $0$ through $60$ in order, the terms are\n\n    0, 1, 32, 2, 64, 3, 1024, 16, 8, 68,\n    4, 6, 5, 48, 10, 128, 12, 18, 4096, 34,\n    40, 256, 512, 130, 66, 42, 17, 9, 96, 33,\n    24, 14, 11, 258, 136, 520, 260, 8192, 2048, 72,\n    138, 131072, 100, 528, 2080, 20, 514, 160, 36, 65,\n    104, 73, 19, 67, 21, 26, 168, 74, 162, 1028,\n    288\n\nThe first $56$ bits occupy the following rectangle. Rows run from top to bottom, with the origin in row four, column four.\n\n    01000011\n    00000001\n    01001000\n    11001101\n    01001000\n    00000001\n    01001001\n\nThe first three terms are $0,1,32$. Cells $2$ and $3$ may both contain ones. Each of cells $5$ through $8$ is a knight’s move from cell $2$ or $3$, while cell $9$ is clear of both. Both $2$ and $3$ would require a leading one in cell $5$ for the next term. The word $100000$ for $32$ leaves cell $9$ for the next term.",
@@ -35,7 +23,43 @@
           "title": "Shannon 二进制马步螺旋的前六十一项和起始图",
           "value": "这段数表逐项记录最小可用值。起始图固定了螺旋的方向，也显示了为下一项预留位置的影响。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The finite target constrains indices zero through sixty only. Cell numbers in the example are one more than the position indices. The diagram uses increasing column number to the right and decreasing row number upwards.",
+        "correspondence": {
+          "conclusion": "The first sixty-one terms, the fifty-six displayed bits and the stated knight comparisons at the start all agree with the rule.",
+          "correspondence": "The walk starts at zero. The sectors between the two diagonals implement the upward, leftward and downward runs. The remaining sector runs right. A finite list of bits for each term has length one plus the integer binary logarithm, so zero uses a single false bit. Earlier words are concatenated in index order. Appending a true bit only to the trial enforces the lookahead. The candidate itself is positive, new, admissible and no greater than any admissible rival. The finite target constrains indices zero through sixty only. Cell numbers in the example are one more than the position indices. The diagram uses increasing column number to the right and decreasing row number upwards.",
+          "definitions": "Indices start at $0$. Cells are numbered from $1$ in order of traversal. Each term contributes exactly its own bits, with no separators.",
+          "hypotheses": "Only the first sixty-one terms and their first fifty-six bit locations.",
+          "reviewer": "site-review-LbYc0ubTpZoH5EC2GzFf-HjFKMVzfw_-54dK_PdKa4c",
+          "scope": "The finite target constrains indices zero through sixty only. Cell numbers in the example are one more than the position indices. The diagram uses increasing column number to the right and decreasing row number upwards.",
+          "source_statement": "Start at the origin of the integer lattice and take unit steps right, up, left and down in repeated cycles. The successive runs have lengths $1,1,2,2,3,3,\\ldots$. Call two cells a knight’s move apart if their absolute coordinate differences are $(1,2)$ or $(2,1)$.\n\nWrite $a(0)=0$ as a single zero at the origin. At each later step choose the least unused positive integer whose ordinary binary expansion can be appended along the spiral, one bit per cell, most significant bit first. To test a candidate, also put a temporary $1$ in the cell immediately after its last bit. Among all the ones in the earlier terms, the candidate and this extra cell, no two may be a knight’s move apart. The temporary cell is the first cell of the next term.\n\nFor indices $0$ through $60$ in order, the terms are\n\n    0, 1, 32, 2, 64, 3, 1024, 16, 8, 68,\n    4, 6, 5, 48, 10, 128, 12, 18, 4096, 34,\n    40, 256, 512, 130, 66, 42, 17, 9, 96, 33,\n    24, 14, 11, 258, 136, 520, 260, 8192, 2048, 72,\n    138, 131072, 100, 528, 2080, 20, 514, 160, 36, 65,\n    104, 73, 19, 67, 21, 26, 168, 74, 162, 1028,\n    288\n\nThe first $56$ bits occupy the following rectangle. Rows run from top to bottom, with the origin in row four, column four.\n\n    01000011\n    00000001\n    01001000\n    11001101\n    01001000\n    00000001\n    01001001\n\nThe first three terms are $0,1,32$. Cells $2$ and $3$ may both contain ones. Each of cells $5$ through $8$ is a knight’s move from cell $2$ or $3$, while cell $9$ is clear of both. Both $2$ and $3$ would require a leading one in cell $5$ for the next term. The word $100000$ for $32$ leaves cell $9$ for the next term."
+        },
+        "dependencies": "Integer coordinates, binary digits of natural numbers, finite lists, and comparisons of natural numbers.",
+        "domains": "Indices start at $0$. Cells are numbered from $1$ in order of traversal. Each term contributes exactly its own bits, with no separators.",
+        "evidence": {
+          "audit_sha256": "f8df9645449a7f93501f3a058a7caac9ebb1160bb4eb0b2a07aabd02dfd1cc32",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0738f133a6a4a654a942019c166f33938f43e020dc9bb5a734c52e14850cd3f4"
+        },
+        "nonvacuity": "Zero occupies one cell. The next two positions can both hold ones. The source table independently checks that the process can start.",
+        "preparer": "site-publication-ecee120bd75a46a6379fb2e35ebe89d890ef3d41",
+        "reviewer": "site-review-LbYc0ubTpZoH5EC2GzFf-HjFKMVzfw_-54dK_PdKa4c",
+        "source_sha256": "cdc3af593709c3f8c585520e7c7083b39cec298da064bd07b991cebef6f4d478",
+        "target_digest": "47e02e40f31254ce73527e83afa15d3ff7ea7870d457162697c51491b5f96175"
+      },
+      "source": {
+        "authors": [
+          "Scott R. Shannon"
+        ],
+        "locator": "OEIS A396603, revision 16, lines 2 to 6, 10 to 29 and 32, the terms from index zero through sixty, diagram and first three examples",
+        "path": "README.md",
+        "prior_credit": "Scott R. Shannon published the terms and diagram in OEIS A396603 and supplied an extended table through index one thousand.",
+        "revision": "ecee120bd75a46a6379fb2e35ebe89d890ef3d41",
+        "sha256": "cdc3af593709c3f8c585520e7c7083b39cec298da064bd07b991cebef6f4d478"
+      },
+      "state": "ready",
+      "target_digest": "47e02e40f31254ce73527e83afa15d3ff7ea7870d457162697c51491b5f96175"
     }
   }
 }
